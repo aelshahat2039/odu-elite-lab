@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="ODU-ELITE Lab — Old Dominion University: Electrification & Intelligent Technologies for Energy." />
+  <title>ODU-ELITE Lab | Old Dominion University</title>
+  <style>
+    :root{
+      --navy:#0b2a4a;
+      --blue:#0f4c81;
+      --sky:#eef5fc;
+      --ink:#0b1220;
+      --muted:#5b6472;
+      --card:#ffffff;
+      --line:#d7e2ef;
+      --accent:#f5b400;
+      --accent-2:#dcecff;
+      --radius:20px;
+      --shadow:0 14px 34px rgba(11,42,74,.12);
+      --shadow-soft:0 8px 22px rgba(11,42,74,.10);
+      --max:1140px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color:var(--ink);
+      background:linear-gradient(180deg, #ffffff 0%, var(--sky) 100%);
+    }
+
+    img{max-width:100%; display:block}
+    a{color:var(--blue); text-decoration:none}
+    a:hover{text-decoration:underline}
+    code{
+      background:#f4f7fb;
+      padding:2px 6px;
+      border-radius:8px;
+      border:1px solid var(--line);
+    }
+
+    .top{
+      position:sticky;
+      top:0;
+      z-index:50;
+      backdrop-filter:saturate(160%) blur(10px);
+      background:rgba(255,255,255,.82);
+      border-bottom:1px solid rgba(215,226,239,.85);
+    }
+    .top-inner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:14px 18px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+    }
+    .brand{display:flex; align-items:center; gap:12px; min-width:230px}
+    .mark{
+      width:38px; height:38px; border-radius:12px;
+      background:radial-gradient(circle at 24% 24%, #1f78c8, var(--navy));
+      box-shadow:0 10px 24px rgba(11,42,74,.18);
+      position:relative;
+      overflow:hidden;
+    }
+    .mark:after{
+      content:"";
+      position:absolute; inset:8px;
+      border:1px solid rgba(255,255,255,.28);
+      border-radius:10px;
+    }
+    .brand h1{margin:0; font-size:14px; line-height:1.2; letter-spacing:.15px}
+    .brand small{display:block; color:var(--muted); font-weight:600; margin-top:2px}
+
+    .nav{
+      display:flex; flex-wrap:wrap; gap:6px;
+      justify-content:flex-end; align-items:center;
+    }
+    .nav a{
+      color:var(--ink);
+      padding:9px 11px;
+      border-radius:12px;
+      font-size:14px;
+      font-weight:500;
+    }
+    .nav a:hover{background:rgba(15,76,129,.08); text-decoration:none}
+
+    .cta{display:flex; gap:10px; align-items:center}
+    .btn, .btn-outline, .btn-dark, .social{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      padding:10px 14px;
+      border-radius:12px;
+      border:1px solid rgba(15,76,129,.16);
+      font-weight:700;
+      font-size:14px;
+      transition:.2s ease;
+      white-space:nowrap;
+    }
+    .btn{
+      background:rgba(15,76,129,.08);
+      color:var(--blue);
+    }
+    .btn:hover, .btn-outline:hover, .btn-dark:hover, .social:hover{
+      transform:translateY(-1px);
+      text-decoration:none;
+    }
+    .btn-outline{
+      background:#fff;
+      color:var(--blue);
+      box-shadow:var(--shadow-soft);
+    }
+    .btn-dark{
+      background:linear-gradient(135deg, var(--navy), var(--blue));
+      color:#fff;
+      border-color:rgba(11,42,74,.35);
+      box-shadow:var(--shadow-soft);
+    }
+
+    .hero{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:40px 18px 26px;
+      display:grid;
+      grid-template-columns:1.35fr .95fr;
+      gap:24px;
+      align-items:stretch;
+    }
+    .hero-left{
+      background:linear-gradient(135deg, rgba(11,42,74,.98), rgba(15,76,129,.95));
+      border-radius:28px;
+      padding:30px;
+      color:#fff;
+      position:relative;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+      min-height:100%;
+    }
+    .hero-left:before{
+      content:"";
+      position:absolute; right:-90px; top:-90px;
+      width:320px; height:320px; border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, rgba(245,180,0,.32), rgba(245,180,0,0));
+    }
+    .hero-left:after{
+      content:"";
+      position:absolute; right:-110px; bottom:-130px;
+      width:420px; height:420px; border-radius:50%;
+      background:radial-gradient(circle at 30% 30%, rgba(255,255,255,.18), rgba(255,255,255,0));
+    }
+    .kicker{
+      display:inline-flex; align-items:center; gap:10px;
+      padding:8px 13px;
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:999px;
+      font-size:13px; font-weight:700; letter-spacing:.2px;
+      position:relative; z-index:1;
+    }
+    .kdot{width:8px; height:8px; border-radius:50%; background:var(--accent)}
+    .hero-left h2{
+      margin:16px 0 12px;
+      font-size:38px;
+      line-height:1.06;
+      letter-spacing:-.8px;
+      position:relative; z-index:1;
+      max-width:13ch;
+    }
+    .hero-left p{
+      margin:0;
+      font-size:16px;
+      line-height:1.65;
+      color:rgba(255,255,255,.88);
+      max-width:62ch;
+      position:relative; z-index:1;
+    }
+    .hero-actions{
+      margin-top:20px;
+      display:flex; flex-wrap:wrap; gap:10px;
+      position:relative; z-index:1;
+    }
+    .hero-bullets{
+      margin-top:20px;
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:12px;
+      position:relative; z-index:1;
+    }
+    .pill{
+      background:rgba(255,255,255,.12);
+      border:1px solid rgba(255,255,255,.16);
+      padding:12px 13px;
+      border-radius:15px;
+      font-size:14px;
+      color:rgba(255,255,255,.95);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+    }
+
+    .hero-right{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:28px;
+      padding:22px;
+      box-shadow:var(--shadow);
+      display:flex;
+      flex-direction:column;
+      gap:16px;
+    }
+    .profile{
+      display:flex;
+      gap:16px;
+      align-items:center;
+    }
+    .headshot-wrap{
+      width:114px; height:114px;
+      border-radius:50%;
+      padding:4px;
+      background:linear-gradient(135deg, rgba(15,76,129,.22), rgba(245,180,0,.36));
+      box-shadow:0 12px 28px rgba(11,42,74,.18);
+      flex:0 0 auto;
+    }
+    .headshot{
+      width:100%; height:100%;
+      object-fit:cover;
+      border-radius:50%;
+      border:3px solid #fff;
+      background:#f4f6f9;
+      object-position:center 24%;
+    }
+    .profile h3{margin:0; font-size:22px; letter-spacing:-.3px}
+    .profile p{margin:4px 0 0; color:var(--muted); font-size:14px; line-height:1.45}
+    .profile .role{
+      display:inline-block;
+      margin-top:8px;
+      padding:5px 9px;
+      border-radius:999px;
+      background:var(--accent-2);
+      color:var(--blue);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.15px;
+    }
+
+    .social-row{
+      display:flex; flex-wrap:wrap; gap:10px;
+    }
+    .social{
+      background:#fff;
+      color:var(--ink);
+      border-color:rgba(11,42,74,.12);
+      box-shadow:var(--shadow-soft);
+    }
+
+    .quick-facts{
+      display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px;
+    }
+    .fact{
+      border:1px solid var(--line);
+      border-radius:16px;
+      padding:12px;
+      background:linear-gradient(180deg, #fff, #f8fbff);
+    }
+    .fact strong{display:block; font-size:20px; color:var(--navy); margin-bottom:3px}
+    .fact span{font-size:12.5px; color:var(--muted); line-height:1.35}
+
+    main{max-width:var(--max); margin:0 auto; padding:8px 18px 56px}
+    .section-title{
+      margin:0 0 8px;
+      font-size:28px;
+      letter-spacing:-.5px;
+    }
+    .section-intro{
+      margin:0;
+      color:var(--muted);
+      line-height:1.7;
+      max-width:70ch;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1.35fr .95fr;
+      gap:24px;
+      align-items:start;
+      margin-top:18px;
+    }
+    .stack{display:grid; gap:24px}
+    .card{
+      background:var(--card);
+      border:1px solid var(--line);
+      border-radius:24px;
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+    .card h3{margin:0 0 10px; font-size:21px; letter-spacing:-.25px}
+    .card p{margin:0; color:var(--muted); line-height:1.72}
+    .list{
+      margin:14px 0 0;
+      padding:0;
+      list-style:none;
+      display:grid;
+      gap:12px;
+    }
+    .list li{
+      display:flex; gap:10px; align-items:flex-start;
+      color:var(--muted);
+      line-height:1.6;
+    }
+    .bullet{
+      width:10px; height:10px; border-radius:3px;
+      background:rgba(15,76,129,.20);
+      border:1px solid rgba(15,76,129,.22);
+      margin-top:7px;
+      flex:0 0 auto;
+    }
+
+    .two-col, .team-grid, .research-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:16px;
+      margin-top:16px;
+    }
+    .research-item{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:16px;
+      background:linear-gradient(180deg, #fff, #f7fbff);
+    }
+    .research-item h4{margin:0 0 8px; font-size:16px; color:var(--navy)}
+    .research-item p{margin:0; font-size:14px}
+
+    .keybox{
+      background:linear-gradient(180deg, rgba(11,42,74,.98), rgba(15,76,129,.95));
+      color:#fff;
+      border:1px solid rgba(255,255,255,.12);
+    }
+    .keybox h4{
+      margin:0 0 10px;
+      font-size:13px;
+      text-transform:uppercase;
+      letter-spacing:.8px;
+      color:rgba(255,255,255,.82);
+    }
+    .keybox ul{margin:0; padding:0 0 0 18px; color:rgba(255,255,255,.92)}
+    .keybox li{margin:10px 0; line-height:1.4}
+
+    .team-card{
+      border:1px solid var(--line);
+      border-radius:20px;
+      padding:18px;
+      background:linear-gradient(180deg, #fff, #f8fbff);
+      box-shadow:var(--shadow-soft);
+    }
+    .team-card h4{margin:0 0 4px; font-size:17px}
+    .team-card .meta{color:var(--blue); font-size:13px; font-weight:700; margin-bottom:10px}
+    .team-card p{font-size:14px}
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:14px;
+      margin-top:16px;
+    }
+    .contact-box{
+      border:1px solid var(--line);
+      border-radius:18px;
+      padding:15px;
+      background:#f9fbfe;
+    }
+    .contact-box strong{display:block; margin-bottom:6px; color:var(--navy)}
+
+    footer{
+      border-top:1px solid rgba(215,226,239,.9);
+      background:rgba(255,255,255,.75);
+    }
+    .footer-inner{
+      max-width:var(--max);
+      margin:0 auto;
+      padding:18px;
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px 18px;
+      align-items:center;
+      justify-content:space-between;
+      color:var(--muted);
+      font-size:14px;
+    }
+    .footer-inner strong{color:var(--ink)}
+
+    @media (max-width: 980px){
+      .hero, .grid{grid-template-columns:1fr}
+      .hero-left h2{max-width:none; font-size:34px}
+      .hero-bullets, .two-col, .team-grid, .research-grid, .contact-grid{grid-template-columns:1fr}
+      .quick-facts{grid-template-columns:1fr}
+    }
+    @media (max-width: 720px){
+      .top-inner{flex-direction:column; align-items:flex-start}
+      .nav{justify-content:flex-start}
+      .profile{flex-direction:column; align-items:flex-start}
+      .hero-left, .hero-right, .card{padding:20px}
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand" aria-label="Site brand">
+        <div class="mark" aria-hidden="true"></div>
+        <div>
+          <h1>ODU-ELITE Lab <small>Electrification &amp; Intelligent Technologies for Energy</small></h1>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#mission">Mission</a>
+        <a href="#research">Research</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#publications">Publications</a>
+        <a href="#grants">Grants</a>
+        <a href="#team">Team</a>
+        <a href="#collaboration">Collaborations</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="cta">
+        <a class="btn" href="mailto:asayedah@odu.edu">Email</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <div class="kicker"><span class="kdot" aria-hidden="true"></span> Old Dominion University • Frank Batten College of Engineering &amp; Technology</div>
+      <h2>Advanced Electrification and Intelligent Energy Systems Research</h2>
+      <p>
+        The <strong>ODU-ELITE Lab</strong> develops innovative modeling, optimization, control, and AI-driven solutions
+        for modern energy and electrified transportation systems—bridging foundational theory, laboratory validation,
+        and real-world implementation.
+      </p>
+      <div class="hero-actions">
+        <a class="btn-dark" href="#contact">Work With Us</a>
+        <a class="btn-outline" href="#research">Explore Research</a>
+      </div>
+
+      <div class="hero-bullets" role="list">
+        <div class="pill" role="listitem">Renewable energy integration</div>
+        <div class="pill" role="listitem">Smart grids &amp; distributed generation</div>
+        <div class="pill" role="listitem">Electric mobility &amp; transportation electrification</div>
+        <div class="pill" role="listitem">Electrified land, sea &amp; air systems</div>
+      </div>
+    </div>
+
+    <aside class="hero-right" aria-label="Director">
+      <div class="profile">
+        <div class="headshot-wrap">
+          <img class="headshot" src="adel-elshahat.jpg" alt="Dr. Adel El-Shahat headshot" />
+        </div>
+        <div>
+          <h3>Dr. Adel El-Shahat</h3>
+          <p>
+            Director, ODU-ELITE Lab<br />
+            Assistant Professor<br />
+            Frank Batten College of Engineering &amp; Technology
+          </p>
+          <span class="role">Power &amp; Energy Systems</span>
+        </div>
+      </div>
+
+      <div class="social-row" aria-label="Professional links">
+        <a class="social" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a class="social" href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+        <a class="social" href="#publications">Publications</a>
+        <a class="social" href="#grants">Grants</a>
+        <a class="social" href="mailto:asayedah@odu.edu">Email</a>
+      </div>
+
+      <div class="quick-facts" aria-label="Quick facts">
+        <div class="fact"><strong>AI</strong><span>Optimization and decision support for intelligent energy systems</span></div>
+        <div class="fact"><strong>EV</strong><span>Charging, wireless power transfer, and transportation electrification</span></div>
+        <div class="fact"><strong>Grid</strong><span>Resilient smart grids, microgrids, and renewable integration</span></div>
+      </div>
+    </aside>
+  </section>
+
+  <main>
+    <div class="grid">
+      <div class="stack">
+        <section id="mission" class="card">
+          <h3>Mission &amp; Focus</h3>
+          <p>
+            ODU-ELITE Lab advances sustainable, resilient, and intelligent power technologies supporting renewable
+            integration, smart grids, electric mobility, and next-generation electrified platforms. The lab combines
+            computational modeling, advanced control, optimization, experimental validation, and research-driven education
+            to create practical solutions with measurable societal impact.
+          </p>
+        </section>
+
+        <section id="research" class="card">
+          <h3>Research Scope</h3>
+          <p>Interdisciplinary research programs grounded in modern electrification, intelligent control, and energy resilience.</p>
+          <div class="research-grid">
+            <div class="research-item">
+              <h4>Renewable &amp; Hybrid Energy Systems</h4>
+              <p>Solar, wind, hybrid systems, energy management, and resilient renewable integration strategies.</p>
+            </div>
+            <div class="research-item">
+              <h4>Smart Nano- and Microgrids</h4>
+              <p>Distributed control, energy dispatch, protection coordination, and cyber-physical resilience.</p>
+            </div>
+            <div class="research-item">
+              <h4>Electric Vehicles &amp; Wireless Charging</h4>
+              <p>Charging infrastructure, wireless power transfer, converter design, and transportation electrification.</p>
+            </div>
+            <div class="research-item">
+              <h4>Electrified Aircraft and Ships</h4>
+              <p>Next-generation power architectures for land, marine, and aerospace electrified platforms.</p>
+            </div>
+            <div class="research-item">
+              <h4>Power Electronics &amp; Machines</h4>
+              <p>Special-purpose electric machines, advanced converters, drives, and efficient power interfaces.</p>
+            </div>
+            <div class="research-item">
+              <h4>AI for Power System Optimization</h4>
+              <p>Machine learning and deep learning methods for forecasting, control, diagnosis, and optimization.</p>
+            </div>
+          </div>
+          <ul class="list">
+            <li><span class="bullet"></span>Energy storage and battery systems</li>
+            <li><span class="bullet"></span>Cyber-physical energy infrastructure resilience</li>
+            <li><span class="bullet"></span>Digital twins and hardware-in-the-loop experimentation</li>
+          </ul>
+        </section>
+
+        <section id="capabilities" class="card">
+          <h3>Facilities &amp; Capabilities</h3>
+          <div class="two-col">
+            <div>
+              <ul class="list">
+                <li><span class="bullet"></span>Renewable energy and hybrid system testbeds</li>
+                <li><span class="bullet"></span>EV charging and wireless power transfer prototyping</li>
+                <li><span class="bullet"></span>Advanced power electronics converter development</li>
+                <li><span class="bullet"></span>Embedded systems and rapid control prototyping</li>
+              </ul>
+            </div>
+            <div>
+              <ul class="list">
+                <li><span class="bullet"></span>Smart grid and microgrid simulation environments</li>
+                <li><span class="bullet"></span>MATLAB/Simulink, ANSYS, HOMER, and digital twin tools</li>
+                <li><span class="bullet"></span>Hardware-in-the-loop platforms for real-time validation</li>
+                <li><span class="bullet"></span>Data-driven analytics for system monitoring and optimization</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="publications" class="card">
+          <h3>Publications</h3>
+          <p>Representative scholarly outputs and publication pathways across power, electrification, and intelligent energy systems.</p>
+          <div class="two-col">
+            <div>
+              <ul class="list">
+                <li><span class="bullet"></span>Journal articles in IEEE Transactions and leading energy, power electronics, and control venues</li>
+                <li><span class="bullet"></span>Conference papers in IEEE and international research conferences</li>
+                <li><span class="bullet"></span>Books and book chapters in electrification, intelligent control, and sustainable energy systems</li>
+              </ul>
+            </div>
+            <div>
+              <ul class="list">
+                <li><span class="bullet"></span>Collaborative publications with students, faculty, and research partners</li>
+                <li><span class="bullet"></span>Applied research dissemination tied to experimental prototypes and system validation</li>
+                <li><span class="bullet"></span>Future space for selected publications, citation highlights, or a linked Google Scholar feed</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="grants" class="card">
+          <h3>Research Grants</h3>
+          <p>Funding activity supporting resilient electrification, renewable integration, intelligent control, and workforce development.</p>
+          <div class="two-col">
+            <div>
+              <ul class="list">
+                <li><span class="bullet"></span>Federal and state research funding opportunities in energy, transportation, and advanced manufacturing</li>
+                <li><span class="bullet"></span>Industry-supported projects in electrification, renewable energy, and smart infrastructure</li>
+                <li><span class="bullet"></span>Collaborative proposals with academic, government, and international partners</li>
+              </ul>
+            </div>
+            <div>
+              <ul class="list">
+                <li><span class="bullet"></span>Student research assistantships, fellowships, and innovation-focused support</li>
+                <li><span class="bullet"></span>Prototype development and testbed expansion for laboratory research capabilities</li>
+                <li><span class="bullet"></span>Future space for active awards, completed projects, and grant portfolio highlights</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="team" class="card">
+          <h3>Team Members</h3>
+          <p>
+            This section can be updated with current graduate students, research staff, visiting scholars, and collaborators.
+            Replace the placeholders below with the latest team roster.
+          </p>
+          <div class="team-grid">
+            <article class="team-card">
+              <h4>Dr. Adel El-Shahat</h4>
+              <div class="meta">Lab Director</div>
+              <p>Leads research in electrification, intelligent energy systems, power electronics, smart grids, and AI-driven optimization.</p>
+            </article>
+            <article class="team-card">
+              <h4>Graduate Research Assistant</h4>
+              <div class="meta">PhD / MS Student</div>
+              <p>Add current student name, research topic, and a short description of ongoing work in the lab.</p>
+            </article>
+            <article class="team-card">
+              <h4>Research Collaborator</h4>
+              <div class="meta">Faculty / Industry Partner</div>
+              <p>Add collaborator name, affiliation, and the main collaboration area such as microgrids, EV systems, or AI applications.</p>
+            </article>
+            <article class="team-card">
+              <h4>Visiting Scholar or Postdoctoral Researcher</h4>
+              <div class="meta">Research Staff</div>
+              <p>Add role, specialization, and a concise summary of technical expertise and project contributions.</p>
+            </article>
+          </div>
+        </section>
+
+        <section id="collaboration" class="card">
+          <h3>Collaborations &amp; Partnerships</h3>
+          <ul class="list">
+            <li><span class="bullet"></span>Federal agencies and competitive research programs</li>
+            <li><span class="bullet"></span>Industry collaborations in electrification and renewable energy</li>
+            <li><span class="bullet"></span>International academic and research partnerships</li>
+            <li><span class="bullet"></span>IEEE technical societies and global research networks</li>
+            <li><span class="bullet"></span>Multidisciplinary collaborations across Old Dominion University</li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h3>Outputs &amp; Impact</h3>
+          <ul class="list">
+            <li><span class="bullet"></span>Peer-reviewed publications across IEEE, Elsevier, MDPI, Springer, and related venues</li>
+            <li><span class="bullet"></span>Patents, scholarly books, and book chapters</li>
+            <li><span class="bullet"></span>Conference leadership, invited talks, and keynote contributions</li>
+            <li><span class="bullet"></span>Workforce development, student mentorship, and curriculum innovation</li>
+            <li><span class="bullet"></span>Student research awards, interdisciplinary training, and industry placement</li>
+          </ul>
+        </section>
+      </div>
+
+      <div class="stack">
+        <aside class="card keybox" aria-label="Key Research Areas">
+          <h4>Key Research Areas</h4>
+          <ul>
+            <li>Smart grids and distributed generation</li>
+            <li>Renewable energy integration</li>
+            <li>Electric vehicles and wireless charging</li>
+            <li>Electrified aircraft and ships</li>
+            <li>Advanced power electronics and converters</li>
+            <li>AI-driven power system optimization</li>
+            <li>Energy storage and battery modeling</li>
+            <li>Nano-grid and microgrid technologies</li>
+          </ul>
+        </aside>
+
+        <section id="contact" class="card">
+          <h3>Contact</h3>
+          <p>For research collaboration, student opportunities, or project inquiries, please use the contact details below.</p>
+          <div class="contact-grid">
+            <div class="contact-box">
+              <strong>Email</strong>
+              <a href="mailto:asayedah@odu.edu">asayedah@odu.edu</a>
+            </div>
+            <div class="contact-box">
+              <strong>Phone</strong>
+              <a href="tel:+17576835713">757-683-5713</a>
+            </div>
+            <div class="contact-box">
+              <strong>College</strong>
+              Frank Batten College of Engineering &amp; Technology
+            </div>
+            <div class="contact-box">
+              <strong>Location</strong>
+              Old Dominion University, Norfolk, Virginia
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Professional Profiles</h3>
+          <p>Replace these placeholder links with Dr. El-Shahat’s official professional pages when ready.</p>
+          <ul class="list">
+            <li><span class="bullet"></span><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn profile</a></li>
+            <li><span class="bullet"></span><a href="https://scholar.google.com/" target="_blank" rel="noopener noreferrer">Google Scholar profile</a></li>
+            <li><span class="bullet"></span><a href="#publications">Publications overview section</a></li>
+            <li><span class="bullet"></span><a href="#grants">Research grants overview section</a></li>
+            <li><span class="bullet"></span><a href="mailto:asayedah@odu.edu">Direct email contact</a></li>
+          </ul>
+        </section>
+
+        <section class="card">
+          <h3>Brochure</h3>
+          <p>
+            Add a downloadable PDF brochure link here when ready. Example:
+            <code>ODU-ELITE-Lab-Brochure.pdf</code>
+          </p>
+          <p style="margin-top:14px">
+            <a class="btn" href="#" onclick="alert('Upload your PDF next to this HTML file and update this link.'); return false;">Download brochure</a>
+          </p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <strong>ODU-ELITE Lab</strong> • Old Dominion University • Frank Batten College of Engineering &amp; Technology
+      </div>
+      <div>
+        Email: <a href="mailto:asayedah@odu.edu">asayedah@odu.edu</a> • Ph: <a href="tel:+17576835713">757-683-5713</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
